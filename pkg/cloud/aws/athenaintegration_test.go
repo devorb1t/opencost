@@ -9,7 +9,7 @@ import (
 	"github.com/opencost/opencost/pkg/util/timeutil"
 )
 
-func GetCloudCost_Test(t *testing.T) {
+func TestAthenaIntegration_GetCloudCost(t *testing.T) {
 	athenaConfigPath := os.Getenv("ATHENA_CONFIGURATION")
 	if athenaConfigPath == "" {
 		t.Skip("skipping integration test, set environment variable ATHENA_CONFIGURATION")

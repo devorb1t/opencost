@@ -13,7 +13,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: LouisBrunner/checks-action@v2.0.0
+      - uses: LouisBrunner/checks-action@v3.1.0
         if: always()
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -108,7 +108,7 @@ jobs:
         env:
              SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
              SONAR_HOST_URL: "https://sonarcloud.io"
-      - uses: LouisBrunner/checks-action@v2.0.0
+      - uses: LouisBrunner/checks-action@v3.1.0
         id: fail-quality-gate
         if: steps.sonarqube-quality-gate-check.outputs.quality-gate-status != 'PASSED'
         with:
@@ -119,7 +119,7 @@ jobs:
           sha: ${{ github.event.workflow_run.head_sha }}
           output: |
             {"summary":"Failed - see https://sonarcloud.io/summary/new_code?id=opencost_opencostl&pullRequest=${{ steps.set-vars.outputs.SONAR_PR_NUM }}","text_description":"Quality Gate failed. Check the [SonarCloud Dashboard](https://sonarcloud.io/dashboard?id=opencost_opencost&pullRequest=${{ steps.set-vars.outputs.SONAR_PR_NUM }}) for more details."}
-      - uses: LouisBrunner/checks-action@v2.0.0
+      - uses: LouisBrunner/checks-action@v3.1.0
         id: pass-quality-gate
         if: steps.sonarqube-quality-gate-check.outputs.quality-gate-status == 'PASSED'
         with:
